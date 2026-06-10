@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="prop-icon.png">
+  <link rel="icon" type="image/png" href="prop-icon.png">
+  <title>Paddy Prop — Coming Soon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: #0d1f0e;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 80%, rgba(34,85,34,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 20%, rgba(20,60,20,0.4) 0%, transparent 55%);
+      z-index: 0;
+    }
+
+    .fairway-lines {
+      position: fixed;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 39px,
+        rgba(255,255,255,0.015) 39px,
+        rgba(255,255,255,0.015) 40px
+      );
+      z-index: 0;
+    }
+
+    .hole-number {
+      position: fixed;
+      bottom: 1rem;
+      right: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 14rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.025);
+      line-height: 1;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeUp 0.9s ease both;
+      min-height: 100svh;
+      justify-content: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #a8c890;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #f0ebe0;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: #a8c890;
+    }
+
+    .description {
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(240,235,224,0.55);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 380px;
+    }
+
+    .fields {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 0.5px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      padding: 13px 16px;
+      font-family: Palatino, serif;
+      font-size: 16px;
+      color: #f0ebe0;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input::placeholder {
+      color: rgba(240,235,224,0.3);
+    }
+
+    input:focus,
+    select:focus {
+      border-color: rgba(168,200,144,0.6);
+      background: rgba(255,255,255,0.1);
+    }
+
+    input.error {
+      border-color: rgba(220,80,60,0.6);
+    }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(240,235,224,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    select option {
+      background: #1a3a1a;
+      color: #f0ebe0;
+    }
+
+    .optional-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(240,235,224,0.25);
+      text-align: right;
+      margin-bottom: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #3d7a2b;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: #f0ebe0;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { background: #4a9434; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .fine-print {
+      font-size: 12px;
+      color: rgba(240,235,224,0.28);
+      letter-spacing: 0.04em;
+      margin-top: 10px;
+    }
+
+    /* Success state */
+    .success {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .success-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(61,122,43,0.2);
+      border: 0.5px solid rgba(168,200,144,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: #f0ebe0;
+      font-weight: 400;
+    }
+
+    .success p {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(240,235,224,0.5);
+      line-height: 1.7;
+      max-width: 340px;
+    }
+
+    .success .email-highlight {
+      color: #f0ebe0;
+      font-weight: 500;
+    }
+
+    /* Error banner */
+    .error-banner {
+      width: 100%;
+      background: rgba(220,80,60,0.15);
+      border: 0.5px solid rgba(220,80,60,0.4);
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 14px;
+      color: rgba(240,180,170,0.9);
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    /* ── Mobile first (default styles target phones) ── */
+    @media (max-width: 480px) {
+      .container {
+        padding: 2rem 1.25rem;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding-top: 3rem;
+      }
+      h1 { font-size: 36px; }
+      .description { font-size: 16px; margin-bottom: 1.5rem; }
+      .row { grid-template-columns: 1fr; }
+      .hole-number { font-size: 6rem; bottom: 0.5rem; right: 1rem; }
+      input[type="text"],
+      input[type="email"],
+      select {
+        padding: 15px 16px;
+        font-size: 16px; /* prevents iOS zoom on focus */
+      }
+      .btn {
+        padding: 16px;
+        font-size: 17px;
+      }
+      .eyebrow { margin-bottom: 1rem; }
+    }
+
+    /* ── Tablet ── */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .container {
+        max-width: 520px;
+        padding: 3rem 2rem;
+      }
+      h1 { font-size: 38px; }
+      .row { grid-template-columns: 1fr 1fr; }
+      .hole-number { font-size: 10rem; }
+    }
+
+    /* ── Desktop ── */
+    @media (min-width: 769px) {
+      .container { max-width: 480px; }
+      h1 { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="fairway-lines"></div>
+  <div class="hole-number">18</div>
+
+  <div class="container">
+    <div id="mainContent">
+      <p class="eyebrow">Coming Soon</p>
+      <h1><em>Paddy Prop</em><br>Is Almost Here.</h1>
+      <p class="description">The last golf stand you'll ever need. Be first to know when we launch — and get early access pricing.</p>
+
+      <div id="errorBanner" class="error-banner">Please enter your name and a valid email address.</div>
+
+      <div class="fields">
+        <div class="row">
+          <input type="text" id="firstName" placeholder="First name" autocomplete="given-name">
+          <input type="text" id="lastName" placeholder="Last name" autocomplete="family-name">
+        </div>
+        <input type="email" id="emailInput" placeholder="your@email.com" autocomplete="email">
+        <div>
+          <p class="optional-label">optional</p>
+          <select id="buyerType">
+            <option value="" disabled selected>Purchasing for...</option>
+            <option value="Individual">Individual (personal use)</option>
+            <option value="Golf Club / Course">Golf Club / Course</option>
+            <option value="Retail – Physical store">Retail – Physical store</option>
+            <option value="Retail – Online / e-commerce">Retail – Online / e-commerce</option>
+            <option value="Corporate / Tournament">Corporate / Tournament</option>
+            <option value="Gift">Gift</option>
+            <option value="Reseller / Distributor">Reseller / Distributor</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn" id="submitBtn" onclick="handleSubmit()">Notify Me at Launch →</button>
+      <p class="fine-print">No spam. Just a launch notification when we're ready.</p>
+    </div>
+  </div>
+
+  <script>
+    // ─────────────────────────────────────────────
+    // STEP 1: Replace this URL with your Google
+    // Apps Script Web App deployment URL.
+    // ─────────────────────────────────────────────
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyllGY6pQ6T4BHz5kkfuMaAy_Y04868r5XeuDj-177etaIBau5dPjv-GZG6Io5IsRJlbA/exec';
+
+    async function handleSubmit() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName  = document.getElementById('lastName').value.trim();
+      const email     = document.getElementById('emailInput').value.trim();
+      const buyerType = document.getElementById('buyerType').value;
+
+      const errorBanner = document.getElementById('errorBanner');
+      errorBanner.style.display = 'none';
+
+      // Validate required fields
+      const emailValid = email && email.includes('@') && email.includes('.');
+      if (!firstName || !emailValid) {
+        errorBanner.style.display = 'block';
+        if (!firstName) document.getElementById('firstName').classList.add('error');
+        if (!emailValid) document.getElementById('emailInput').classList.add('error');
+        ['firstName','emailInput'].forEach(id => {
+          setTimeout(() => document.getElementById(id).classList.remove('error'), 2000);
+        });
+        return;
+      }
+
+      // Disable button while submitting
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Saving...';
+      btn.disabled = true;
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            timestamp: new Date().toISOString(),
+            firstName,
+            lastName,
+            email,
+            buyerType: buyerType || '—'
+          })
+        });
+      } catch (err) {
+        // no-cors fetch always throws — submission still goes through
+      }
+
+      // Show success state
+      document.getElementById('mainContent').innerHTML = `
+        <div class="success">
+          <div class="success-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8c890" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <h3>You're on the list.</h3>
+          <p>We'll email <span class="email-highlight" style="font-family: Palatino, serif;">${email}</span> the moment we launch. Thanks for your interest!</p>
+          <button class="btn" style="margin-top:0.5rem; width:auto; padding: 12px 28px;" onclick="resetForm()">Add Another Email</button>
+        </div>
+      `;
+    }
+
+    function resetForm() {
+      location.reload();
+    }
+
+    // Remove error styling on input
+    ['firstName','emailInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        this.classList.remove('error');
+        document.getElementById('errorBanner').style.display = 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
